@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Healing mineral teal */
+    --color-mineral-50: #f1f7f8;
+    --color-mineral-100: #dcebee;
+    --color-mineral-200: #bdd9de;
+    --color-mineral-300: #91bdc6;
+    --color-mineral-400: #5e98a5;
+    --color-mineral-500: #3a7d8c;
+    --color-mineral-600: #336a78;
+    --color-mineral-700: #2e5763;
+    --color-mineral-800: #2c4954;
+    --color-mineral-900: #283e48;
+    --color-mineral-950: #15262e;
+
+    /* Warm stone / beige */
+    --color-sand-50: #faf7f2;
+    --color-sand-100: #f3ece1;
+    --color-sand-200: #e7d9c3;
+    --color-sand-300: #d8c3a5;
+    --color-sand-400: #c7a982;
+    --color-sand-500: #b89167;
+    --color-sand-600: #a87c55;
+    --color-sand-700: #8c6447;
+    --color-sand-800: #72523e;
+    --color-sand-900: #5e4536;
+
+    --color-cream: #fcfaf6;
+
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-mineral-900);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+    }
+}
+
+@layer components {
+    .container-narrow {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 80rem;
+        padding-inline: 1.25rem;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background-color: var(--color-mineral-500);
+        padding: 0.85rem 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: white;
+        text-transform: uppercase;
+        transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+        background-color: var(--color-mineral-600);
+        transform: translateY(-1px);
+        box-shadow: 0 12px 30px -12px rgba(58, 125, 140, 0.6);
+    }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        border: 1px solid var(--color-mineral-300);
+        padding: 0.85rem 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--color-mineral-700);
+        text-transform: uppercase;
+        transition: all 0.25s ease;
+    }
+    .btn-ghost:hover {
+        background-color: var(--color-mineral-50);
+    }
+
+    .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--color-mineral-500);
+    }
+
+    .card-soft {
+        border-radius: 1.25rem;
+        background-color: white;
+        box-shadow: 0 30px 60px -40px rgba(40, 62, 72, 0.35);
+        border: 1px solid var(--color-sand-100);
+        overflow: hidden;
+    }
+}
+
+@keyframes fade-rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+    animation: fade-rise 0.9s ease both;
+}
